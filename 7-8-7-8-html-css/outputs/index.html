@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f6f1">
+  <meta name="description" content="Интерактивный учебник по математике: алгебра и геометрия 7–8 классов, задания, черновик и калькулятор.">
+  <title>Математика с нуля — интерактивный учебник</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Математика с нуля — на главную">
+      <span class="brand-mark" aria-hidden="true">∑</span>
+      <span><strong>Матема</strong><small>учебник с нуля</small></span>
+    </a>
+    <div class="top-progress">
+      <div class="progress-label"><span>Твой путь</span><strong id="progressText">0 из 0 уроков</strong></div>
+      <div class="progress-track" role="progressbar" aria-label="Пройдено уроков" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressBar"><span></span></div>
+    </div>
+    <button class="icon-button" id="reviewButton" type="button" aria-label="Повторить сложные задания"><span aria-hidden="true">↻</span><span class="review-count" id="reviewCount">0</span></button>
+  </header>
+
+  <main class="app-shell">
+    <aside class="course-rail" aria-label="Навигация по курсу">
+      <div class="rail-heading"><span class="eyebrow">ТВОЙ МАРШРУТ</span><h2>Учимся<br>по шагам</h2></div>
+      <label class="search-wrap"><span class="sr-only">Найти тему</span><span aria-hidden="true">⌕</span><input id="searchInput" type="search" placeholder="Найти тему…" autocomplete="off"></label>
+      <div class="subject-tabs" role="group" aria-label="Предмет">
+        <button class="subject-tab active" data-subject="all" type="button">Все</button>
+        <button class="subject-tab" data-subject="algebra" type="button">Алгебра</button>
+        <button class="subject-tab" data-subject="geometry" type="button">Геометрия</button>
+        <button class="subject-tab" data-subject="stats" type="button">Данные</button>
+      </div>
+      <nav id="lessonNav" class="lesson-nav" aria-label="Темы курса"></nav>
+      <div class="rail-note"><span class="note-icon" aria-hidden="true">✦</span><p><strong>Можно с нуля</strong><br>Каждый урок начинается с простых идей и ведёт к задачам ОГЭ.</p></div>
+    </aside>
+
+    <section class="lesson-column" aria-live="polite">
+      <div class="mobile-kicker" id="mobileKicker"></div>
+      <article id="lessonContent"></article>
+    </section>
+
+    <aside class="tool-rail" aria-label="Инструменты и прогресс">
+      <section class="tool-card streak-card">
+        <div class="tool-title"><span class="tool-symbol teal">↗</span><div><h2>Маленький шаг</h2><p>уже двигает вперёд</p></div></div>
+        <div class="stat-row"><span>Уроки пройдены</span><strong id="sideDone">0</strong></div>
+        <div class="stat-row"><span>Верные ответы</span><strong id="sideCorrect">0</strong></div>
+        <button class="text-button" type="button" id="continueButton">Продолжить обучение <span aria-hidden="true">→</span></button>
+      </section>
+      <section class="tool-card calculator-card">
+        <div class="tool-title"><span class="tool-symbol blue">±</span><div><h2>Калькулятор</h2><p>проверь вычисления</p></div></div>
+        <label class="sr-only" for="calcDisplay">Выражение калькулятора</label>
+        <input id="calcDisplay" class="calc-display" inputmode="decimal" placeholder="Например: 12 / 3 + 5" autocomplete="off">
+        <div class="calc-result" id="calcResult" aria-live="polite">Введи выражение</div>
+        <div class="calc-keys" id="calcKeys" aria-label="Клавиши калькулятора">
+          <button type="button" data-key="7">7</button><button type="button" data-key="8">8</button><button type="button" data-key="9">9</button><button type="button" data-key="/">÷</button>
+          <button type="button" data-key="4">4</button><button type="button" data-key="5">5</button><button type="button" data-key="6">6</button><button type="button" data-key="*">×</button>
+          <button type="button" data-key="1">1</button><button type="button" data-key="2">2</button><button type="button" data-key="3">3</button><button type="button" data-key="-">−</button>
+          <button type="button" data-key="0">0</button><button type="button" data-key=".">,</button><button type="button" data-key="(">(</button><button type="button" data-key="+">+</button>
+          <button type="button" data-key=")">)</button><button type="button" data-key="^">xʸ</button><button class="calc-clear" type="button" data-key="clear">C</button><button class="calc-equals" type="button" data-key="=">=</button>
+        </div>
+      </section>
+      <section class="tool-card scratch-card">
+        <div class="tool-title"><span class="tool-symbol coral">✎</span><div><h2>Черновик</h2><p>рисуй, считай, стирай</p></div></div>
+        <canvas id="scratchpad" aria-label="Интерактивный лист для рисования"></canvas>
+        <div class="draw-controls">
+          <label class="color-control">Цвет <input type="color" id="penColor" value="#172033" aria-label="Цвет пера"></label>
+          <label class="width-control">Толщина <input type="range" id="penWidth" min="1" max="14" value="3" aria-label="Толщина пера"></label>
+        </div>
+        <div class="draw-actions"><button type="button" id="eraserButton">Ластик</button><button type="button" id="clearCanvas">Очистить</button></div>
+      </section>
+      <p class="save-note"><span aria-hidden="true">●</span> Прогресс сохраняется в этом браузере</p>
+    </aside>
+  </main>
+
+  <footer class="site-footer">
+    <span>Математика становится понятной, когда идти шаг за шагом.</span>
+    <a href="https://edsoo.ru/wp-content/uploads/2025/06/05_frp_matematika-5-9-klassy_baza_17062025_itog-na-sajt.pdf" target="_blank" rel="noreferrer">Основа программы: федеральная рабочая программа, 2025</a>
+  </footer>
+</body>
+</html>
